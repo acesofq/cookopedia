@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cookopedia - каталог рецептів для швидкого підбору страв">
+    <title>Cookopedia - Каталог рецептів</title>
+    <link rel="icon" type="image/png" href="assets/img/icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка сайту -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <!-- Логотип -->
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Cookopedia</h1>
+                    </a>
+                </div>
+
+                <!-- Навігаційне меню -->
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="#home" class="nav__link">Головна</a></li>
+                        <li class="nav__item"><a href="#recipes" class="nav__link">Рецепти</a></li>
+                        <li class="nav__item"><a href="#categories" class="nav__link">Категорії</a></li>
+                        <li class="nav__item"><a href="#favorites" class="nav__link">Обране</a></li>
+                        <li class="nav__item"><a href="#about" class="nav__link">Про нас</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Кнопка бургер-меню -->
+                <button class="burger" aria-label="Відкрити меню">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний контент -->
+    <main class="main">
+        <!-- Секція пошуку -->
+        <section class="search-section" id="home">
+            <div class="container">
+                <h2 class="search-section__title">Знайдіть ідеальний рецепт</h2>
+                <p class="search-section__subtitle">Введіть інгредієнти, які у вас є</p>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Наприклад: курка, рис, часник">
+                    <button class="search-btn">Шукати</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція категорій -->
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <h2 class="section-title">Категорії страв</h2>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-card__icon">🍝</div>
+                        <h3 class="category-card__title">Перші страви</h3>
+                        <p class="category-card__count">45 рецептів</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__icon">🍖</div>
+                        <h3 class="category-card__title">М'ясні страви</h3>
+                        <p class="category-card__count">62 рецепти</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__icon">🥗</div>
+                        <h3 class="category-card__title">Салати</h3>
+                        <p class="category-card__count">38 рецептів</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__icon">🍰</div>
+                        <h3 class="category-card__title">Десерти</h3>
+                        <p class="category-card__count">54 рецепти</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__icon">🥤</div>
+                        <h3 class="category-card__title">Напої</h3>
+                        <p class="category-card__count">29 рецептів</p>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__icon">🍞</div>
+                        <h3 class="category-card__title">Випічка</h3>
+                        <p class="category-card__count">41 рецепт</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція популярних рецептів -->
+        <section class="recipes-section" id="recipes">
+            <div class="container">
+                <h2 class="section-title">Популярні рецепти</h2>
+                <div class="recipes-grid">
+                    <!-- Картка рецепту 1 -->
+                    <article class="recipe-card">
+                        <div class="recipe-card__image">
+                            <img src="assets/img/borscht.jpg" alt="Борщ український">
+                            <button class="recipe-card__favorite" aria-label="Додати до обраного">
+                                <span>♡</span>
+                            </button>
+                        </div>
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">Борщ український</h3>
+                            <p class="recipe-card__description">Класичний рецепт українського борщу з м'ясом та пампушками</p>
+                            <div class="recipe-card__meta">
+                                <span class="recipe-card__time">⏱ 90 хв</span>
+                                <span class="recipe-card__rating">⭐ 4.8</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка рецепту 2 -->
+                    <article class="recipe-card">
+                        <div class="recipe-card__image">
+                            <img src="assets/img/vareniki.jpg" alt="Вареники з картоплею">
+                            <button class="recipe-card__favorite" aria-label="Додати до обраного">
+                                <span>♡</span>
+                            </button>
+                        </div>
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">Вареники з картоплею</h3>
+                            <p class="recipe-card__description">Ніжні вареники з картопляною начинкою та цибулькою</p>
+                            <div class="recipe-card__meta">
+                                <span class="recipe-card__time">⏱ 60 хв</span>
+                                <span class="recipe-card__rating">⭐ 4.9</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка рецепту 3 -->
+                                         <article class="recipe-card">
+                        <div class="recipe-card__image">
+                            <img src="assets/img/carbonara.jpg" alt="Паста Карбонара">
+                            <button class="recipe-card__favorite" aria-label="Додати до обраного">
+                                <span>♡</span>
+                            </button>
+                        </div>
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">Паста Карбонара</h3>
+                            <p class="recipe-card__description">Італійська класика з беконом та вершковим соусом</p>
+                            <div class="recipe-card__meta">
+                                <span class="recipe-card__time">⏱ 30 хв</span>
+                                <span class="recipe-card__rating">⭐ 4.9</span>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- Картка рецепту 4 -->
+                    <article class="recipe-card">
+                        <div class="recipe-card__image">
+                            <img src="assets/img/pancake.jpg" alt="Панкейки">
+                            <button class="recipe-card__favorite" aria-label="Додати до обраного">
+                                <span>♡</span>
+                            </button>
+                        </div>
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">Американські панкейки</h3>
+                            <p class="recipe-card__description">Пухкі панкейки на сніданок з кленовим сиропом</p>
+                            <div class="recipe-card__meta">
+                                <span class="recipe-card__time">⏱ 25 хв</span>
+                                <span class="recipe-card__rating">⭐ 4.6</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка рецепту 5 -->
+                    <article class="recipe-card">
+                        <div class="recipe-card__image">
+                            <img src="assets/img/ceasar1.jpg" alt="Салат Цезар">
+                            <button class="recipe-card__favorite" aria-label="Додати до обраного">
+                                <span>♡</span>
+                            </button>
+                        </div>
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">Салат Цезар</h3>
+                            <p class="recipe-card__description">Свіжий салат з куркою, сухариками та соусом Цезар</p>
+                            <div class="recipe-card__meta">
+                                <span class="recipe-card__time">⏱ 20 хв</span>
+                                <span class="recipe-card__rating">⭐ 4.7</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Картка рецепту 6 -->
+                    <article class="recipe-card">
+                        <div class="recipe-card__image">
+                            <img src="assets/img/cake1.jpg" alt="Торт: Шоколадний хлопчик">
+                            <button class="recipe-card__favorite" aria-label="Додати до обраного">
+                                <span>♡</span>
+                            </button>
+                        </div>
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">Торт: Шоколадний хлопчик</h3>
+                            <p class="recipe-card__description">Ніжний торт з шоколадних коржів</p>
+                            <div class="recipe-card__meta">
+                                <span class="recipe-card__time">⏱ 120 хв</span>
+                                <span class="recipe-card__rating">⭐ 5.0</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Нижній колонтитул -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <!-- Інформація про сайт -->
+                <div class="footer__section">
+                    <h3 class="footer__title">Cookopedia</h3>
+                    <p class="footer__text">Ваш помічник у пошуку ідеальних рецептів. Готуйте смачно та легко!</p>
+                </div>
+
+                <!-- Навігація -->
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Навігація</h4>
+                    <ul class="footer__links">
+                        <li><a href="#home">Головна</a></li>
+                        <li><a href="#recipes">Рецепти</a></li>
+                        <li><a href="#categories">Категорії</a></li>
+                        <li><a href="#about">Про нас</a></li>
+                    </ul>
+                </div>
+
+                <!-- Контакти -->
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Контакти</h4>
+                    <ul class="footer__contacts">
+                        <li>📧 info@cookopedia.com</li>
+                        <li>📱 +380 (XX) XXX-XX-XX</li>
+                        <li>📍 Київ, Україна</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2025 Cookopedia. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
