@@ -146,6 +146,23 @@ button {
     width: 80%;
 }
 
+/* Кнопка входу */
+.nav__link--login {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: 8px;
+}
+
+.nav__link--login::after {
+    display: none;
+}
+
+.nav__link--login:hover {
+    background-color: #ff5252;
+    color: var(--white);
+}
+
 /* Бургер-меню */
 .burger {
     display: none;
@@ -375,6 +392,47 @@ button {
     gap: 0.25rem;
 }
 
+/* ===== СЕКЦІЯ ПРО НАС ===== */
+.about-section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--white);
+}
+
+.about-section .container {
+    max-width: 1400px;
+}
+
+.about-section h3 {
+    font-size: 1.8rem;
+    color: var(--dark-color);
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+}
+
+.about-section h4 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin: var(--spacing-lg) 0 var(--spacing-sm);
+    font-weight: 600;
+}
+
+.about-section p {
+    margin-bottom: var(--spacing-md);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.about-section img {
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    margin: var(--spacing-md) 0;
+}
+
+.about-section strong {
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
 /* ===== FOOTER (НИЖНІЙ КОЛОНТИТУЛ) ===== */
 .footer {
     background-color: var(--dark-color);
@@ -466,7 +524,7 @@ button {
     }
     
     .nav.active {
-        left: 0;
+        right: 0;
     }
     
     .nav__list {

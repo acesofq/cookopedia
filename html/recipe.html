@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепт - Cookopedia</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/recipe.css">
+</head>
+<body>
+    <!-- Шапка сайту -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Cookopedia</h1>
+                    </a>
+                </div>
+
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Головна</a></li>
+                        <li class="nav__item"><a href="index.html#recipes" class="nav__link">Рецепти</a></li>
+                        <li class="nav__item"><a href="index.html#categories" class="nav__link">Категорії</a></li>
+                        <li class="nav__item"><a href="profile.html" class="nav__link nav__link--login">Профіль</a></li>
+                    </ul>
+                </nav>
+
+                <button class="burger" aria-label="Відкрити меню">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний контент -->
+    <main class="recipe-page">
+        <div class="container">
+            <!-- Завантаження -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Завантаження рецепту...</p>
+            </div>
+
+            <!-- Помилка -->
+            <div class="error" id="error" style="display: none;">
+                <h2>Помилка завантаження</h2>
+                <p id="errorMessage"></p>
+                <a href="index.html" class="btn btn-primary">Повернутися на головну</a>
+            </div>
+
+            <!-- Рецепт -->
+            <article class="recipe-detail" id="recipeDetail" style="display: none;">
+                <!-- Заголовок -->
+                <header class="recipe-header">
+                    <div class="recipe-image">
+                        <img id="recipeImage" src="" alt="">
+                        <button class="recipe-favorite" id="favoriteBtn">
+                            <span id="favoriteIcon">♡</span>
+                        </button>
+                    </div>
+
+                    <div class="recipe-info">
+                        <h1 id="recipeTitle"></h1>
+                        <p class="recipe-description" id="recipeDescription"></p>
+
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <span class="meta-icon">⏱</span>
+                                <span id="cookingTime"></span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">👥</span>
+                                <span id="servings"></span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">⭐</span>
+                                <span id="averageRating"></span>
+                            </div>
+                        </div>
+
+                        <div class="recipe-author">
+                            <span>Автор: </span>
+                            <span id="authorName"></span>
+                        </div>
+
+                        <div class="recipe-category">
+                            <span class="badge" id="categoryBadge"></span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Інгредієнти та інструкції -->
+                <div class="recipe-content">
+                    <div class="recipe-ingredients">
+                        <h2>Інгредієнти</h2>
+                        <div id="ingredientsList"></div>
+                    </div>
+
+                    <div class="recipe-instructions">
+                        <h2>Інструкції приготування</h2>
+                        <div id="instructionsList"></div>
+                    </div>
+                </div>
+
+                <!-- Рейтинг -->
+                <section class="recipe-rating">
+                    <h2>Оцініть рецепт</h2>
+                    <div class="rating-stars" id="ratingStars">
+                        <span class="star" data-rating="1">☆</span>
+                        <span class="star" data-rating="2">☆</span>
+                        <span class="star" data-rating="3">☆</span>
+                        <span class="star" data-rating="4">☆</span>
+                        <span class="star" data-rating="5">☆</span>
+                    </div>
+                    <p class="rating-text" id="ratingText">Натисніть на зірочку, щоб оцінити</p>
+                </section>
+
+                <!-- Коментарі -->
+                <section class="recipe-comments">
+                    <h2>Коментарі</h2>
+
+                    <!-- Форма додавання коментаря -->
+                    <div class="comment-form" id="commentForm" style="display: none;">
+                        <h3>Додати коментар</h3>
+                        <form id="addCommentForm">
+                            <div class="form-group">
+                                <label for="commentText">Ваш коментар:</label>
+                                <textarea id="commentText" name="comment" rows="4" placeholder="Напишіть ваш відгук про рецепт..." required></textarea>
+                            </div>
+                            <button type="submit" class="comment-submit-btn">
+                                <span class="comment-icon">💬</span>
+                                <span>Додати коментар</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Повідомлення для неавторизованих користувачів -->
+                    <div class="comment-login-prompt" id="commentLoginPrompt" style="display: none;">
+                        <p>Щоб залишити коментар, <a href="login.html">увійдіть</a> або <a href="register.html">зареєструйтеся</a>.</p>
+                    </div>
+
+                    <!-- Список коментарів -->
+                    <div class="comments-list" id="commentsList">
+                        <div class="loading-comments">Завантаження коментарів...</div>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        // Отримання ID рецепту з URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const recipeId = urlParams.get('id');
+
+        if (!recipeId) {
+            showError('ID рецепту не вказано');
+        }
+
+        // Завантаження рецепту
+        async function loadRecipe() {
+            try {
+                const response = await fetch(`${API_URL}/recipes/${recipeId}`);
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error);
+                }
+
+                displayRecipe(result.data);
+                await loadIngredients(recipeId);
+            } catch (err) {
+                console.error('Помилка завантаження рецепту:', err);
+                showError(err.message);
+            }
+        }
+
+        // Завантаження інгредієнтів
+        async function loadIngredients(recipeId) {
+            try {
+                const response = await fetch(`${API_URL}/recipes/${recipeId}/ingredients`);
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error);
+                }
+
+                displayIngredients(result.data);
+            } catch (err) {
+                console.error('Помилка завантаження інгредієнтів:', err);
+                const ingredientsContainer = document.getElementById('ingredientsList');
+                ingredientsContainer.innerHTML = '<p>Помилка завантаження інгредієнтів</p>';
+            }
+        }
+
+        function displayRecipe(recipe) {
+            // Приховуємо завантаження
+            document.getElementById('loading').style.display = 'none';
+
+            // Показуємо рецепт
+            document.getElementById('recipeDetail').style.display = 'block';
+
+            // Заповнюємо дані
+            document.getElementById('recipeTitle').textContent = recipe.title;
+            document.getElementById('recipeDescription').textContent = recipe.description || 'Смачний рецепт для вас!';
+            document.getElementById('cookingTime').textContent = `${recipe.cooking_time} хв`;
+            document.getElementById('servings').textContent = `${recipe.servings} порцій`;
+            document.getElementById('averageRating').textContent = recipe.average_rating || '—';
+            document.getElementById('authorName').textContent = recipe.author;
+            document.getElementById('categoryBadge').textContent = recipe.category_name;
+
+            // Зображення
+            const imageElement = document.getElementById('recipeImage');
+            if (recipe.image_url) {
+                let imagePath = recipe.image_url;
+                if (recipe.image_url.startsWith('http') || recipe.image_url.startsWith('https')) {
+                    imagePath = recipe.image_url;
+                } else {
+                    let cleanPath = recipe.image_url.startsWith('/') ? recipe.image_url.substring(1) : recipe.image_url;
+                    cleanPath = cleanPath.replace(/\\/g, '/');
+                    imagePath = `http://localhost:3000/${cleanPath}`;
+                }
+                imageElement.src = imagePath;
+                imageElement.style.display = 'block';
+            } else {
+                imageElement.style.display = 'none';
+            }
+
+            // Інструкції
+            const instructionsContainer = document.getElementById('instructionsList');
+            if (recipe.instructions) {
+                instructionsContainer.innerHTML = recipe.instructions.split('\n').map((inst, index) =>
+                    `<div class="instruction-step">
+                        <span class="step-number">${index + 1}</span>
+                        <p>${inst}</p>
+                    </div>`
+                ).join('');
+            } else {
+                instructionsContainer.innerHTML = '<p>Інструкції не вказані</p>';
+            }
+
+            // Перевірка авторизації для кнопки обраного
+            checkAuthForFavorites();
+        }
+
+        function displayIngredients(ingredients) {
+            const ingredientsContainer = document.getElementById('ingredientsList');
+            if (ingredients && ingredients.length > 0) {
+                ingredientsContainer.innerHTML = ingredients.map(ing =>
+                    `<div class="ingredient-item">
+                        <span class="ingredient-quantity">${ing.quantity}</span>
+                        <span class="ingredient-name">${ing.name}</span>
+                    </div>`
+                ).join('');
+            } else {
+                ingredientsContainer.innerHTML = '<p>Інгредієнти не вказані</p>';
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+
+        // Перевірка авторизації для обраного
+        function checkAuthForFavorites() {
+            const currentUser = localStorage.getItem('currentUser');
+            const token = localStorage.getItem('authToken');
+            const favoriteBtn = document.getElementById('favoriteBtn');
+
+            if (!currentUser || !token) {
+                favoriteBtn.style.display = 'none';
+                return;
+            }
+
+            favoriteBtn.style.display = 'block';
+
+            // Тут можна додати логіку перевірки, чи рецепт вже в обраному
+            favoriteBtn.addEventListener('click', async () => {
+                const user = JSON.parse(currentUser);
+                const icon = document.getElementById('favoriteIcon');
+                const token = localStorage.getItem('authToken');
+
+                try {
+                    const response = await fetch(`${API_URL}/favorites`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            user_id: user.user_id,
+                            recipe_id: recipeId
+                        })
+                    });
+
+                    if (!response.ok) {
+                        console.error('Помилка відповіді сервера:', response.status, response.statusText);
+                        const text = await response.text();
+                        console.error('Відповідь сервера:', text);
+                        showNotification('Помилка сервера', 'error');
+                        return;
+                    }
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        icon.textContent = '♥';
+                        favoriteBtn.style.color = '#ff6b6b';
+                        showNotification('Рецепт додано до обраного!');
+                    } else {
+                        // Спробуємо видалити
+                        const deleteResponse = await fetch(`${API_URL}/favorites/${recipeId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'Authorization': `Bearer ${token}`
+                            }
+                        });
+
+                        if (!deleteResponse.ok) {
+                            console.error('Помилка видалення:', deleteResponse.status, deleteResponse.statusText);
+                            const deleteText = await deleteResponse.text();
+                            console.error('Відповідь видалення:', deleteText);
+                            showNotification('Помилка сервера', 'error');
+                            return;
+                        }
+
+                        const deleteResult = await deleteResponse.json();
+
+                        if (deleteResult.success) {
+                            icon.textContent = '♡';
+                            favoriteBtn.style.color = '';
+                            showNotification('Рецепт видалено з обраного');
+                        }
+                    }
+                } catch (err) {
+                    console.error('Помилка роботи з обраним:', err);
+                    showNotification('Помилка', 'error');
+                }
+            });
+        }
+
+        // Рейтинг
+        document.addEventListener('DOMContentLoaded', () => {
+            const stars = document.querySelectorAll('.star');
+            const currentUser = localStorage.getItem('currentUser');
+
+            if (!currentUser) {
+                document.getElementById('ratingText').textContent = 'Увійдіть, щоб оцінити рецепт';
+                return;
+            }
+
+            // Завантажуємо поточний рейтинг користувача
+            loadUserRating();
+
+            stars.forEach(star => {
+                star.addEventListener('click', async () => {
+                    const rating = star.dataset.rating;
+                    const user = JSON.parse(currentUser);
+                    const token = localStorage.getItem('authToken');
+
+                    try {
+                        const response = await fetch(`${API_URL}/ratings`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify({
+                                recipe_id: recipeId,
+                                rating: rating
+                            })
+                        });
+
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.error || 'Помилка збереження рейтингу');
+                        }
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            showNotification(`Дякуємо за оцінку: ${rating} зірок!`);
+                            updateStarDisplay(rating);
+                            // Оновлюємо середній рейтинг на сторінці
+                            await loadRecipe();
+                        } else {
+                            throw new Error(result.error);
+                        }
+                    } catch (err) {
+                        console.error('Помилка оцінки:', err);
+                        showNotification(err.message, 'error');
+                    }
+                });
+            });
+        });
+
+        // Завантаження рейтингу користувача
+        async function loadUserRating() {
+            const currentUser = localStorage.getItem('currentUser');
+            const token = localStorage.getItem('authToken');
+
+            if (!currentUser || !token) return;
+
+            const user = JSON.parse(currentUser);
+
+            try {
+                const response = await fetch(`${API_URL}/ratings/user/${user.user_id}/recipe/${recipeId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success && result.data) {
+                        updateStarDisplay(result.data.rating);
+                    }
+                }
+            } catch (err) {
+                console.error('Помилка завантаження рейтингу:', err);
+            }
+        }
+
+        // Оновлення відображення зірок
+        function updateStarDisplay(userRating) {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                const starRating = parseInt(star.dataset.rating);
+                if (starRating <= userRating) {
+                    star.textContent = '★';
+                    star.classList.add('selected');
+                } else {
+                    star.textContent = '☆';
+                    star.classList.remove('selected');
+                }
+            });
+
+            document.getElementById('ratingText').textContent = `Ваша оцінка: ${userRating} зірок`;
+        }
+
+        // Сповіщення
+        function showNotification(message, type = 'success') {
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+
+            const bgColors = {
+                'success': '#2c3e50',
+                'error': '#ef4444',
+                'info': '#3b82f6'
+            };
+
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                background-color: ${bgColors[type] || bgColors.success};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                font-weight: 500;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // CSS анімації
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(400px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(400px); opacity: 0; }
+            }
+            .loading { text-align: center; padding: 2rem; }
+            .loading-spinner {
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #3498db;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 1rem;
+            }
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Завантаження коментарів
+        async function loadComments() {
+            try {
+                const response = await fetch(`${API_URL}/recipes/${recipeId}/comments`);
+                const result = await response.json();
+
+                if (!result.success) {
+                    throw new Error(result.error);
+                }
+
+                displayComments(result.data);
+            } catch (err) {
+                console.error('Помилка завантаження коментарів:', err);
+                const commentsContainer = document.getElementById('commentsList');
+                commentsContainer.innerHTML = '<div class="no-comments"><p>Не вдалося завантажити коментарі</p></div>';
+            }
+        }
+
+        // Відображення коментарів
+        function displayComments(comments) {
+            const commentsContainer = document.getElementById('commentsList');
+
+            if (!comments || comments.length === 0) {
+                commentsContainer.innerHTML = '<div class="no-comments"><p>Коментарів поки що немає. Будьте першим!</p></div>';
+                return;
+            }
+
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+
+            commentsContainer.innerHTML = comments.map(comment => {
+                const isAuthor = currentUser && currentUser.user_id === comment.user_id;
+                const authorName = `${comment.first_name} ${comment.last_name}`;
+                const commentDate = new Date(comment.created_at).toLocaleDateString('uk-UA');
+
+                return `
+                    <div class="comment-item" data-comment-id="${comment.comment_id}">
+                        <div class="comment-header">
+                            <div class="comment-author">${authorName}</div>
+                            <div class="comment-date">${commentDate}</div>
+                        </div>
+                        <div class="comment-text">${comment.comment.replace(/\n/g, '<br>')}</div>
+                        ${isAuthor ? `
+                            <div class="comment-actions">
+                                <button class="edit-comment" onclick="editComment(${comment.comment_id})">Редагувати</button>
+                                <button class="delete-comment delete" onclick="deleteComment(${comment.comment_id})">Видалити</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Перевірка авторизації для коментарів
+        function checkAuthForComments() {
+            const currentUser = localStorage.getItem('currentUser');
+            const token = localStorage.getItem('authToken');
+            const commentForm = document.getElementById('commentForm');
+            const loginPrompt = document.getElementById('commentLoginPrompt');
+
+            if (!currentUser || !token) {
+                commentForm.style.display = 'none';
+                loginPrompt.style.display = 'block';
+            } else {
+                commentForm.style.display = 'block';
+                loginPrompt.style.display = 'none';
+            }
+        }
+
+        // Додавання коментаря
+        document.getElementById('addCommentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const commentText = document.getElementById('commentText').value.trim();
+            const token = localStorage.getItem('authToken');
+
+            if (!commentText) {
+                showNotification('Будь ласка, введіть текст коментаря', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/recipes/${recipeId}/comments`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        comment: commentText
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Помилка додавання коментаря');
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showNotification('Коментар додано успішно!');
+                    document.getElementById('addCommentForm').reset();
+                    loadComments(); // Перезавантажуємо коментарі
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (err) {
+                console.error('Помилка додавання коментаря:', err);
+                showNotification(err.message, 'error');
+            }
+        });
+
+        // Редагування коментаря
+        async function editComment(commentId) {
+            const commentItem = document.querySelector(`[data-comment-id="${commentId}"]`);
+            const commentText = commentItem.querySelector('.comment-text').textContent.replace(/<br>/g, '\n');
+
+            const newText = prompt('Редагувати коментар:', commentText);
+            if (newText === null || newText.trim() === commentText) return;
+
+            const token = localStorage.getItem('authToken');
+
+            try {
+                const response = await fetch(`${API_URL}/comments/${commentId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        comment: newText.trim()
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Помилка редагування коментаря');
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showNotification('Коментар оновлено успішно!');
+                    loadComments(); // Перезавантажуємо коментарі
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (err) {
+                console.error('Помилка редагування коментаря:', err);
+                showNotification(err.message, 'error');
+            }
+        }
+
+        // Видалення коментаря
+        async function deleteComment(commentId) {
+            if (!confirm('Ви впевнені, що хочете видалити цей коментар?')) return;
+
+            const token = localStorage.getItem('authToken');
+
+            try {
+                const response = await fetch(`${API_URL}/comments/${commentId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Помилка видалення коментаря');
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showNotification('Коментар видалено успішно!');
+                    loadComments(); // Перезавантажуємо коментарі
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (err) {
+                console.error('Помилка видалення коментаря:', err);
+                showNotification(err.message, 'error');
+            }
+        }
+
+        // Код рейтингу вже ініціалізований вище
+
+        // Оновлена функція displayRecipe для виклику checkAuthForComments
+        const originalDisplayRecipe = displayRecipe;
+        displayRecipe = function(recipe) {
+            originalDisplayRecipe(recipe);
+            checkAuthForComments();
+            loadComments();
+            loadUserRating();
+        };
+
+        // Ініціалізація
+        if (recipeId) {
+            loadRecipe();
+        } else {
+            showError('ID рецепту не вказано');
+        }
+    </script>
+</body>
+</html>

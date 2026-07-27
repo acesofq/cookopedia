@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмін-панель - Cookopedia</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <!-- Шапка адмін-панелі -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-header__content">
+                <div class="admin-logo">
+                    <span class="admin-icon">⚙️</span>
+                    <h1>Адмін-панель Cookopedia</h1>
+                </div>
+                <div class="admin-user">
+                    <span class="admin-name" id="adminName">Адміністратор</span>
+                    <button class="logout-btn" id="logoutBtn">Вийти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний контент -->
+    <div class="admin-layout">
+        <!-- Бокова панель -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <button class="admin-nav-btn active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Статистика</span>
+                </button>
+                <button class="admin-nav-btn" data-section="recipes">
+                    <span class="nav-icon">📖</span>
+                    <span>Рецепти</span>
+                </button>
+                <button class="admin-nav-btn" data-section="categories">
+                    <span class="nav-icon">📂</span>
+                    <span>Категорії</span>
+                </button>
+                <button class="admin-nav-btn" data-section="users">
+                    <span class="nav-icon">👥</span>
+                    <span>Користувачі</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Основна частина -->
+        <main class="admin-main">
+            <!-- Секція: Статистика -->
+            <section class="admin-section active" id="dashboard">
+                <div class="section-header">
+                    <h2>Статистика системи</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📖</div>
+                        <div class="stat-info">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Всього рецептів</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-value">1,234</div>
+                            <div class="stat-label">Користувачів</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">⭐</div>
+                        <div class="stat-info">
+                            <div class="stat-value">3,456</div>
+                            <div class="stat-label">Оцінок</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">❤️</div>
+                        <div class="stat-info">
+                            <div class="stat-value">8,921</div>
+                            <div class="stat-label">В обраному</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-card">
+                        <h3>Популярні категорії</h3>
+                        <div class="chart-list">
+                            <div class="chart-item">
+                                <span class="chart-label">Десерти</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 85%;"></div>
+                                </div>
+                                <span class="chart-value">85%</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="chart-label">М'ясні страви</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 72%;"></div>
+                                </div>
+                                <span class="chart-value">72%</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="chart-label">Салати</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 68%;"></div>
+                                </div>
+                                <span class="chart-value">68%</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="chart-label">Перші страви</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 54%;"></div>
+                                </div>
+                                <span class="chart-value">54%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секція: Рецепти -->
+            <section class="admin-section" id="recipes">
+                <div class="section-header">
+                    <h2>Управління рецептами</h2>
+                    <button class="btn-add" id="addRecipeBtn">
+                        <span>+</span> Додати рецепт
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Назва</th>
+                                <th>Категорія</th>
+                                <th>Час готування</th>
+                                <th>Рейтинг</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recipesTable">
+                            <tr>
+                                <td>1</td>
+                                <td>Борщ український</td>
+                                <td><span class="badge badge-primary">Перші страви</span></td>
+                                <td>90 хв</td>
+                                <td>⭐ 4.8</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRecipe(1)">✏️</button>
+                                    <button class="btn-delete" onclick="deleteRecipe(1)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Вареники з картоплею</td>
+                                <td><span class="badge badge-success">Другі страви</span></td>
+                                <td>60 хв</td>
+                                <td>⭐ 4.9</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRecipe(2)">✏️</button>
+                                    <button class="btn-delete" onclick="deleteRecipe(2)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Салат Цезар</td>
+                                <td><span class="badge badge-warning">Салати</span></td>
+                                <td>20 хв</td>
+                                <td>⭐ 4.7</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRecipe(3)">✏️</button>
+                                    <button class="btn-delete" onclick="deleteRecipe(3)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Панкейки</td>
+                                <td><span class="badge badge-info">Випічка</span></td>
+                                <td>25 хв</td>
+                                <td>⭐ 4.6</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRecipe(4)">✏️</button>
+                                    <button class="btn-delete" onclick="deleteRecipe(4)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Паста Карбонара</td>
+                                <td><span class="badge badge-success">Другі страви</span></td>
+                                <td>30 хв</td>
+                                <td>⭐ 4.9</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRecipe(5)">✏️</button>
+                                    <button class="btn-delete" onclick="deleteRecipe(5)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Шоколадний торт</td>
+                                <td><span class="badge badge-danger">Десерти</span></td>
+                                <td>120 хв</td>
+                                <td>⭐ 5.0</td>
+                                <td>
+                                    <button class="btn-edit" onclick="editRecipe(6)">✏️</button>
+                                    <button class="btn-delete" onclick="deleteRecipe(6)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Секція: Категорії -->
+            <section class="admin-section" id="categories">
+                <div class="section-header">
+                    <h2>Управління категоріями</h2>
+                    <button class="btn-add" id="addCategoryBtn">
+                        <span>+</span> Додати категорію
+                    </button>
+                </div>
+
+                <div class="categories-grid">
+                    <div class="category-item">
+                        <div class="category-icon">🍝</div>
+                        <div class="category-name">Перші страви</div>
+                        <div class="category-count">45 рецептів</div>
+                        <div class="category-actions">
+                            <button class="btn-edit">✏️</button>
+                            <button class="btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="category-item">
+                        <div class="category-icon">🍖</div>
+                        <div class="category-name">М'ясні страви</div>
+                        <div class="category-count">62 рецепти</div>
+                        <div class="category-actions">
+                            <button class="btn-edit">✏️</button>
+                            <button class="btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="category-item">
+                        <div class="category-icon">🥗</div>
+                        <div class="category-name">Салати</div>
+                        <div class="category-count">38 рецептів</div>
+                        <div class="category-actions">
+                            <button class="btn-edit">✏️</button>
+                            <button class="btn-delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="category-item">
+                        <div class="category-icon">🍰</div>
+                        <div class="category-name">Десерти</div>
+                        <div class="category-count">54 рецепти</div>
+                        <div class="category-actions">
+                            <button class="btn-edit">✏️</button>
+                            <button class="btn-delete">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секція: Користувачі -->
+            <section class="admin-section" id="users">
+                <div class="section-header">
+                    <h2>Управління користувачами</h2>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Ім'я</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Дата реєстрації</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Давид Коряк</td>
+                                <td>user@cookopedia.com</td>
+                                <td><span class="badge badge-info">Користувач</span></td>
+                                <td>01.11.2024</td>
+                                <td>
+                                    <button class="btn-edit">✏️</button>
+                                    <button class="btn-delete">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Адміністратор</td>
+                                <td>admin@cookopedia.com</td>
+                                <td><span class="badge badge-danger">Адмін</span></td>
+                                <td>15.10.2024</td>
+                                <td>
+                                    <button class="btn-edit">✏️</button>
+                                    <button class="btn-delete" disabled>🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Марія Шевченко</td>
+                                <td>maria@example.com</td>
+                                <td><span class="badge badge-info">Користувач</span></td>
+                                <td>20.10.2024</td>
+                                <td>
+                                    <button class="btn-edit">✏️</button>
+                                    <button class="btn-delete">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Олексій Коваленко</td>
+                                <td>alex@example.com</td>
+                                <td><span class="badge badge-info">Користувач</span></td>
+                                <td>25.10.2024</td>
+                                <td>
+                                    <button class="btn-edit">✏️</button>
+                                    <button class="btn-delete">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальне вікно для додавання/редагування рецепту -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Додати рецепт</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form class="modal-form" id="recipeForm">
+                <div class="form-group">
+                    <label class="form-label">Назва рецепту</label>
+                    <input type="text" class="form-input" id="recipeName" placeholder="Наприклад: Борщ український" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Категорія</label>
+                        <select class="form-input" id="recipeCategory" required>
+                            <option value="">Оберіть категорію</option>
+                            <option value="first">Перші страви</option>
+                            <option value="meat">М'ясні страви</option>
+                            <option value="salad">Салати</option>
+                            <option value="dessert">Десерти</option>
+                            <option value="drink">Напої</option>
+                            <option value="bakery">Випічка</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Час приготування (хв)</label>
+                        <input type="number" class="form-input" id="recipeTime" placeholder="60" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Опис</label>
+                    <textarea class="form-textarea" id="recipeDescription" rows="4" placeholder="Короткий опис рецепту..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Інгредієнти (через кому)</label>
+                    <textarea class="form-textarea" id="recipeIngredients" rows="3" placeholder="Буряк, капуста, картопля, морква..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Скасувати</button>
+                    <button type="submit" class="btn-save">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальне вікно для додавання/редагування категорії -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Додати категорію</h3>
+                <button class="modal-close" id="closeCategoryModal">&times;</button>
+            </div>
+            <form class="modal-form" id="categoryForm">
+                <div class="form-group">
+                    <label class="form-label">Назва категорії</label>
+                    <input type="text" class="form-input" id="categoryName" placeholder="Наприклад: Десерти" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Іконка (emoji)</label>
+                    <input type="text" class="form-input" id="categoryIcon" placeholder="🍰" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelCategoryBtn">Скасувати</button>
+                    <button type="submit" class="btn-save">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальне вікно для зміни ролі користувача -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="userModalTitle">Змінити роль користувача</h3>
+                <button class="modal-close" id="closeUserModal">&times;</button>
+            </div>
+            <form class="modal-form" id="userForm">
+                <div class="form-group">
+                    <label class="form-label">Ім'я користувача</label>
+                    <input type="text" class="form-input" id="userName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="userEmail" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Роль</label>
+                    <select class="form-input" id="userRole" required>
+                        <option value="2">Користувач</option>
+                        <option value="1">Адмін</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelUserBtn">Скасувати</button>
+                    <button type="submit" class="btn-save">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

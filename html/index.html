@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
@@ -6,21 +6,18 @@
     <meta name="description" content="Cookopedia - каталог рецептів для швидкого підбору страв">
     <title>Cookopedia - Каталог рецептів</title>
     <link rel="icon" type="image/png" href="assets/img/icon.png">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Шапка сайту -->
     <header class="header">
         <div class="container">
             <div class="header__content">
-                <!-- Логотип -->
                 <div class="logo">
                     <a href="index.html">
                         <h1>Cookopedia</h1>
                     </a>
                 </div>
 
-                <!-- Навігаційне меню -->
                 <nav class="nav">
                     <ul class="nav__list">
                         <li class="nav__item"><a href="#home" class="nav__link">Головна</a></li>
@@ -28,10 +25,10 @@
                         <li class="nav__item"><a href="#categories" class="nav__link">Категорії</a></li>
                         <li class="nav__item"><a href="#favorites" class="nav__link">Обране</a></li>
                         <li class="nav__item"><a href="#about" class="nav__link">Про нас</a></li>
+                        <li class="nav__item"><a href="login.html" class="nav__link nav__link--login">Вхід</a></li>
                     </ul>
                 </nav>
 
-                <!-- Кнопка бургер-меню -->
                 <button class="burger" aria-label="Відкрити меню">
                     <span class="burger__line"></span>
                     <span class="burger__line"></span>
@@ -41,9 +38,7 @@
         </div>
     </header>
 
-    <!-- Основний контент -->
     <main class="main">
-        <!-- Секція пошуку -->
         <section class="search-section" id="home">
             <div class="container">
                 <h2 class="search-section__title">Знайдіть ідеальний рецепт</h2>
@@ -55,7 +50,6 @@
             </div>
         </section>
 
-        <!-- Секція категорій -->
         <section class="categories-section" id="categories">
             <div class="container">
                 <h2 class="section-title">Категорії страв</h2>
@@ -94,12 +88,10 @@
             </div>
         </section>
 
-        <!-- Секція популярних рецептів -->
         <section class="recipes-section" id="recipes">
             <div class="container">
                 <h2 class="section-title">Популярні рецепти</h2>
                 <div class="recipes-grid">
-                    <!-- Картка рецепту 1 -->
                     <article class="recipe-card">
                         <div class="recipe-card__image">
                             <img src="assets/img/borscht.jpg" alt="Борщ український">
@@ -117,7 +109,6 @@
                         </div>
                     </article>
 
-                    <!-- Картка рецепту 2 -->
                     <article class="recipe-card">
                         <div class="recipe-card__image">
                             <img src="assets/img/vareniki.jpg" alt="Вареники з картоплею">
@@ -135,7 +126,6 @@
                         </div>
                     </article>
 
-                    <!-- Картка рецепту 3 -->
                                          <article class="recipe-card">
                         <div class="recipe-card__image">
                             <img src="assets/img/carbonara.jpg" alt="Паста Карбонара">
@@ -153,7 +143,6 @@
                         </div>
                     </article>
                     
-                    <!-- Картка рецепту 4 -->
                     <article class="recipe-card">
                         <div class="recipe-card__image">
                             <img src="assets/img/pancake.jpg" alt="Панкейки">
@@ -171,7 +160,6 @@
                         </div>
                     </article>
 
-                    <!-- Картка рецепту 5 -->
                     <article class="recipe-card">
                         <div class="recipe-card__image">
                             <img src="assets/img/ceasar1.jpg" alt="Салат Цезар">
@@ -189,7 +177,6 @@
                         </div>
                     </article>
 
-                    <!-- Картка рецепту 6 -->
                     <article class="recipe-card">
                         <div class="recipe-card__image">
                             <img src="assets/img/cake1.jpg" alt="Торт: Шоколадний хлопчик">
@@ -211,17 +198,14 @@
         </section>
     </main>
 
-    <!-- Нижній колонтитул -->
     <footer class="footer">
         <div class="container">
             <div class="footer__content">
-                <!-- Інформація про сайт -->
                 <div class="footer__section">
                     <h3 class="footer__title">Cookopedia</h3>
                     <p class="footer__text">Ваш помічник у пошуку ідеальних рецептів. Готуйте смачно та легко!</p>
                 </div>
 
-                <!-- Навігація -->
                 <div class="footer__section">
                     <h4 class="footer__subtitle">Навігація</h4>
                     <ul class="footer__links">
@@ -232,7 +216,6 @@
                     </ul>
                 </div>
 
-                <!-- Контакти -->
                 <div class="footer__section">
                     <h4 class="footer__subtitle">Контакти</h4>
                     <ul class="footer__contacts">
@@ -250,5 +233,143 @@
     </footer>
 
     <script src="script.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cookopedia - каталог рецептів для швидкого підбору страв">
+    <title>Cookopedia - Каталог рецептів</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Cookopedia</h1>
+                    </a>
+                </div>
+
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="#home" class="nav__link">Головна</a></li>
+                        <li class="nav__item"><a href="#recipes" class="nav__link">Рецепти</a></li>
+                        <li class="nav__item"><a href="#categories" class="nav__link">Категорії</a></li>
+                        <li class="nav__item"><a href="#about" class="nav__link">Про нас</a></li>
+                        <li class="nav__item"><a href="login.html" class="nav__link nav__link--login">Вхід</a></li>
+                    </ul>
+                </nav>
+
+                <button class="burger" aria-label="Відкрити меню">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="search-section" id="home">
+            <div class="container">
+                <h2 class="search-section__title">Знайдіть ідеальний рецепт</h2>
+                <p class="search-section__subtitle">Введіть інгредієнти через кому, і ми знайдемо рецепти з ними</p>
+                <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Введіть інгредієнти: курка, рис, часник">
+                    <button class="search-btn">Шукати</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section" id="categories">
+            <div class="container">
+                <h2 class="section-title">Категорії страв</h2>
+                <!-- Категорії завантажуються динамічно через JavaScript -->
+                <div class="categories-grid">
+                    <p style="text-align: center; grid-column: 1/-1;">Завантаження категорій...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="recipes-section" id="recipes">
+            <div class="container">
+                <h2 class="section-title">Популярні рецепти</h2>
+                <!-- Рецепти завантажуються динамічно через JavaScript -->
+                <div class="recipes-grid">
+                    <p style="text-align: center; grid-column: 1/-1;">Завантаження рецептів...</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="container">
+                <h2 class="section-title">Про нас</h2>
+                <div style="text-align: left; max-width: 800px; margin: 0 auto; padding: 2rem;">
+                    <h3>Від гуртожитку до Мішленівських зірок: Історія творця Cookopedia</h3>
+                    <img src="/assets/img/me1.jpg" alt="David" style="width: 720px; float: left; margin-right: 1rem; margin-bottom: 1rem;">
+                    <p>Ще п’ять років тому життя Давида вміщувалося в старий рюкзак та кімнату в гуртожитку площею 12 квадратних метрів. Він був звичайним студентом технічного університету, який вдень гриз граніт науки, а вночі підробляв в комп'ютерному клубі, щоб оплатити навчання.</p>
+                    <p>У Давида була таємна пристрасть, яка здавалася несумісною з його реальністю — кулінарія. Поки його сусіди по кімнаті заварювали "Мівіну", Давид на одній електричній конфорці примудрявся готувати різотто з дешевого рису та соуси на основі того, що вдавалося купити зі знижкою в супермаркеті. Його "кухнею" був підвіконня, а "су-шефами" — конспекти з вищої математики та теорії алгоритмів.</p>
+                    <h4>Шанс на мільйон</h4>
+                    <p>Коли оголосили кастинг на новий сезон "МастерШеф", Давид вагався. У нього не було професійних ножів, кітеля чи грошей на дорогі продукти для тренувань. Але була мрія. На кастинг він приніс страву, натхненну студентським життям, але виконану з філігранною технікою. Судді були вражені: хлопець, який ніколи не бачив професійної кухні, відчував баланс смаків краще за шеф-кухарів з досвідом.</p>
+                    <p>Сезон був пеклом. Давид стикався з упередженістю конкурентів, які називали його "вискочкою з гуртожитку". Він вчив французьку термінологію ночами, спав по три години й продовжував експериментувати. У фіналі, коли нерви були на межі, він ризикнув усім, приготувавши десерт, що поєднував українські традиції та молекулярну кухню.</p>
+                    <p>"Переможцем стає... Давид!" — ці слова змінили все. Конфеті, сльози, кубок. Але це був лише початок.</p>
+                    <h4>Світове визнання</h4>
+                    <p>Після перемоги Давид не зупинився. Він витратив виграш на навчання в Le Cordon Bleu, а потім вирушив у навколосвітню подорож. Його запрошували на стажування в найкращі ресторани Копенгагена, Нью-Йорка та Токіо. Він працював пліч-о-пліч із легендами гастрономії, вбираючи знання як губка.</p>
+                    <p>Проте, працюючи з трюфелями та мармуровою яловичиною, Давид ніколи не забував, як це — хотіти приготувати щось вишукане, маючи в кишені лише кілька гривень.</p>
+                    <img src="/assets/img/me2.jpg" alt="David's Journey" style="width: 720px; height: 720px; object-fit: cover; display: block; margin: 1rem auto;">
+                    <h4>Народження Cookopedia</h4>
+                    <p>Повернувшись додому вже в статусі зіркового шефа, Давид зрозумів, що хоче зробити високу кухню доступною. Він не хотів просто відкрити черговий дорогий ресторан "для обраних". Він хотів створити спільноту.</p>
+                    <p>Так народилася Cookopedia.</p>
+                    <p>Це не просто сайт — це унікальна екосистема для закоханих у їжу.</p>
+                    <p><strong>Філософія:</strong> "Смак не залежить від ціни інгредієнтів".</p>
+                    <p><strong>Контент:</strong> Давид викладає там свої ексклюзивні рецепти, адаптуючи складні ресторанні техніки для домашніх кухонь.</p>
+                    <p><strong>Спільнота:</strong> Головна фішка Cookopedia — це можливість для кожного користувача створити свій профіль, завантажувати власні рецепти, отримувати відгуки та рейтинги.</p>
+                    <p>Студент з Одеси може запостити свій варіант борщу, а домогосподарка з Лондона — секрет ідеального пудингу. Найкращі рецепти користувачів Давид особисто перевіряє та відзначає знаком "Вибір Шефа".</p>
+                    <p>Сьогодні Cookopedia — це мільйони користувачів. Давид довів, що шлях від електричної плитки в гуртожитку до вершин кулінарного олімпу можливий, якщо ти готовий боротися за свою мрію. А головне — він дав інструмент кожному, хто вірить, що кулінарія — це мистецтво, доступне всім.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3 class="footer__title">Cookopedia</h3>
+                    <p class="footer__text">Ваш помічник у пошуку ідеальних рецептів. Готуйте смачно та легко!</p>
+                </div>
+
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Навігація</h4>
+                    <ul class="footer__links">
+                        <li><a href="#home">Головна</a></li>
+                        <li><a href="#recipes">Рецепти</a></li>
+                        <li><a href="#categories">Категорії</a></li>
+                        <li><a href="#about">Про нас</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__section">
+                    <h4 class="footer__subtitle">Контакти</h4>
+                    <ul class="footer__contacts">
+                        <li>📧 info@cookopedia.com</li>
+                        <li>📱 +380 (XX) XXX-XX-XX</li>
+                        <li>📍 Київ, Україна</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2025 Cookopedia. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
 </body>
 </html>

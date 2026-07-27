@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід - Cookopedia</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <!-- Шапка сайту -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Cookopedia</h1>
+                    </a>
+                </div>
+
+                <nav class="nav">
+                    <ul class="nav__list">
+                        <li class="nav__item"><a href="index.html" class="nav__link">Головна</a></li>
+                        <li class="nav__item"><a href="index.html#recipes" class="nav__link">Рецепти</a></li>
+                        <li class="nav__item"><a href="index.html#categories" class="nav__link">Категорії</a></li>
+                    </ul>
+                </nav>
+
+                <button class="burger" aria-label="Відкрити меню">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основний контент -->
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <!-- Логотип в формі -->
+                <div class="auth-logo">
+                    <span class="auth-icon">🍳</span>
+                    <h2>Вхід до Cookopedia</h2>
+                    <p class="auth-subtitle">Увійдіть, щоб зберігати улюблені рецепти</p>
+                </div>
+
+                <!-- Форма входу -->
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            class="form-input" 
+                            placeholder="your@email.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Пароль</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="form-input" 
+                            placeholder="Введіть пароль"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember">
+                            <span>Запам'ятати мене</span>
+                        </label>
+                        <a href="#" class="forgot-password">Забули пароль?</a>
+                    </div>
+
+                    <!-- Кнопки входу -->
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-primary" id="loginUser">
+                            Увійти як користувач
+                        </button>
+                        <button type="button" class="btn btn-admin" id="loginAdmin">
+                            Увійти як адміністратор
+                        </button>
+                    </div>
+
+                    <!-- Повідомлення про успішний вхід -->
+                    <div class="auth-message" id="authMessage" style="display: none;">
+                        <span class="message-icon">✓</span>
+                        <span class="message-text"></span>
+                    </div>
+                </form>
+
+                <!-- Реєстрація -->
+                <div class="auth-footer">
+                    <p>Ще немає акаунта? <a href="register.html" class="auth-link">Зареєструватися</a></p>
+                </div>
+
+                <!-- Тестові дані (для демонстрації) -->
+                <div class="test-credentials">
+                    <p class="test-title">Тестові дані для входу:</p>
+                    <div class="test-data">
+                        <div class="test-item">
+                            <strong>Користувач:</strong>
+                            <span>user@cookopedia.com / user123</span>
+                        </div>
+                        <div class="test-item">
+                            <strong>Адміністратор:</strong>
+                            <span>admin@cookopedia.com / admin123</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Тестові дані (для демонстрації) -->
+                <div class="test-credentials">
+                    <p class="test-title">Тестові дані для входу:</p>
+                    <div class="test-data">
+                        <div class="test-item">
+                            <strong>Користувач:</strong>
+                            <span>user@cookopedia.com / user123</span>
+                        </div>
+                        <div class="test-item">
+                            <strong>Адміністратор:</strong>
+                            <span>admin@cookopedia.com / admin123</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>
